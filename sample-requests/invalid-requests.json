@@ -1,0 +1,37 @@
+{
+  "no_recipients": {
+    "translations": [
+      { "language": "en", "subject": "Test", "message": "Test message" }
+    ]
+  },
+  "empty_translations": {
+    "users": [
+      { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" }
+    ],
+    "translations": []
+  },
+  "empty_message": {
+    "users": [
+      { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" }
+    ],
+    "translations": [
+      { "language": "en", "subject": "Test", "message": "" }
+    ]
+  },
+  "missing_user_id": {
+    "users": [
+      { "userId": "00000000-0000-0000-0000-000000000000", "phone": "+40712345678", "preferredLanguage": "en" }
+    ],
+    "translations": [
+      { "language": "en", "subject": "Test", "message": "Test message" }
+    ]
+  },
+  "missing_preferred_language": {
+    "users": [
+      { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "" }
+    ],
+    "translations": [
+      { "language": "en", "subject": "Test", "message": "Test message" }
+    ]
+  }
+}

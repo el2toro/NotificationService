@@ -1,0 +1,11 @@
+{
+  "notificationId": "order-1001",
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" },
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000002", "phone": "+40711111111", "preferredLanguage": "ro" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Order Created", "message": "Your order was created." },
+    { "language": "ro", "subject": "Comandă creată", "message": "Comanda a fost creată." }
+  ]
+}

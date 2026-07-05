@@ -1,0 +1,109 @@
+@baseUrl = https://localhost:5001
+
+### SMS - two recipients with different preferred languages (sent as two provider calls, grouped by language)
+POST {{baseUrl}}/notifications/sms
+Content-Type: application/json
+
+{
+  "notificationId": "order-1001",
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" },
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000002", "phone": "+40711111111", "preferredLanguage": "ro" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Order Created", "message": "Your order was created." },
+    { "language": "ro", "subject": "Comandă creată", "message": "Comanda a fost creată." }
+  ]
+}
+
+### Viber - single recipient
+POST {{baseUrl}}/notifications/viber
+Content-Type: application/json
+
+{
+  "notificationId": "order-1002",
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Order Shipped", "message": "Your order has shipped." }
+  ]
+}
+
+### Push - three recipients, three different preferred languages (one falls back, no "fr" translation provided)
+POST {{baseUrl}}/notifications/push
+Content-Type: application/json
+
+{
+  "notificationId": "order-1003",
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "preferredLanguage": "en" },
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000002", "preferredLanguage": "ro" },
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000003", "preferredLanguage": "fr" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Order Delivered", "message": "Your order was delivered." },
+    { "language": "ro", "subject": "Comandă livrată", "message": "Comanda a fost livrată." }
+  ]
+}
+
+### SMS - recipient missing a phone number (should fail just that recipient, not the whole request)
+POST {{baseUrl}}/notifications/sms
+Content-Type: application/json
+
+{
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" },
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000004", "preferredLanguage": "en" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Test", "message": "Test message" }
+  ]
+}
+
+### Invalid - no recipients (expect 400)
+POST {{baseUrl}}/notifications/sms
+Content-Type: application/json
+
+{
+  "translations": [
+    { "language": "en", "subject": "Test", "message": "Test message" }
+  ]
+}
+
+### Invalid - empty translations (expect 400)
+POST {{baseUrl}}/notifications/sms
+Content-Type: application/json
+
+{
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" }
+  ],
+  "translations": []
+}
+
+### Invalid - missing preferredLanguage (expect 400)
+POST {{baseUrl}}/notifications/sms
+Content-Type: application/json
+
+{
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Test", "message": "Test message" }
+  ]
+}
+
+### Invalid - empty userId guid (expect 400)
+POST {{baseUrl}}/notifications/sms
+Content-Type: application/json
+
+{
+  "users": [
+    { "userId": "00000000-0000-0000-0000-000000000000", "phone": "+40712345678", "preferredLanguage": "en" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Test", "message": "Test message" }
+  ]
+}

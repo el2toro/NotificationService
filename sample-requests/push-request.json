@@ -1,0 +1,12 @@
+{
+  "notificationId": "order-1003",
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "preferredLanguage": "en" },
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000002", "preferredLanguage": "ro" },
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000003", "preferredLanguage": "fr" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Order Delivered", "message": "Your order was delivered." },
+    { "language": "ro", "subject": "Comandă livrată", "message": "Comanda a fost livrată." }
+  ]
+}

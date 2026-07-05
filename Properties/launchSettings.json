@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "NotificationService": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:57933;http://localhost:57934"
+    }
+  }
+}

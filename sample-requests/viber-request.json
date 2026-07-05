@@ -1,0 +1,9 @@
+{
+  "notificationId": "order-1002",
+  "users": [
+    { "userId": "5f8a1b2c-1111-4a2b-9c3d-000000000001", "phone": "+40712345678", "preferredLanguage": "en" }
+  ],
+  "translations": [
+    { "language": "en", "subject": "Order Shipped", "message": "Your order has shipped." }
+  ]
+}
